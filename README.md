@@ -1,3 +1,23 @@
+# it-ticket-resolver
+**Multi-Input Multiple-Output (MIMO) Deep Learning Routing & Deterministic Audit Pipeline**
+
+### Overview
+`it-ticket-resolver` is a production-grade neural routing engine designed to classify and dispatch enterprise IT incidents while maintaining full decision traceability. Rather than treating routing as a black-box text classifier, the system fuses **unstructured NLP text representations** with **structured employee/system metadata** in a custom MIMO architecture, logging every inference state and routing decision to an immutable MongoDB audit trail.
+
+### Architecture & Safety Relevance
+* **Multi-Modal Input Fusion:** Combines dense text embeddings (ticket descriptions) with categorical/numerical tabular features (department, priority, asset context) into shared hidden layers before branching into multi-task classification heads.
+* **Deterministic Auditability:** Captures input features, confidence distributions, and final routing actions per inference—mirroring runtime telemetry requirements for **AI Control and oversight monitors**.
+* **Reproducible Inference API:** Containerized Python/PyTorch service engineered for low-latency evaluation and clean separation between model inference and downstream execution.
+
+### Quickstart
+```bash
+git clone https://github.com
+cd it-ticket-resolver
+pip install -r requirements.txt
+# Run inference / API server
+python app.py
+```
+
 # ICT Helpdesk Ticket Resolver (Django + Keras MIMO)
 
 An intelligent IT support ticketing system that leverages a Multi-Input Multi-Output (MIMO) Keras deep learning model to automatically categorize, prioritize, or predict resolution paths for incoming IT incidents based on historical dataset records.
